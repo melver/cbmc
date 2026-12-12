@@ -1,0 +1,14 @@
+CORE no-new-smt
+next-up.c
+
+^EXIT=0$
+^SIGNAL=0$
+^VERIFICATION SUCCESSFUL$
+--
+^warning: ignoring
+--
+Writes a nondeterministic double to a union member, increments its bits
+through an integer member, and reads the double member back, as nextUp in
+the library does. Under the FPA theory this used to fail an invariant in
+flatten2bv.
+The new SMT back-end does not support extractbit yet.
